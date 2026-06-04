@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy — Northmark Agency</title>
+<meta name="description" content="Northmark Agency's privacy policy — how we collect, use, and protect personal information for our AI-powered lead-response service for real estate professionals." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:        #f5f1e8;
+    --bg-card:   #fbf8f1;
+    --bg-deep:   #ece4d1;
+    --ink:       #0c1814;
+    --ink-soft:  #3a4641;
+    --ink-mute:  #6b746f;
+    --forest:    #0f3d2e;
+    --forest-pale: #e6efe9;
+    --brass:     #b08d57;
+    --rule:      rgba(12, 24, 20, 0.10);
+    --display:   'Fraunces', 'Times New Roman', serif;
+    --sans:      'Plus Jakarta Sans', system-ui, sans-serif;
+    --mono:      'JetBrains Mono', ui-monospace, monospace;
+    --max:       820px;
+    --gutter:    clamp(1.5rem, 4vw, 3rem);
+  }
+
+  *,*::before,*::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(15, 61, 46, 0.025) 0%, transparent 24%),
+      radial-gradient(circle at 88% 22%, rgba(176, 141, 87, 0.03) 0%, transparent 30%);
+    pointer-events: none; z-index: 0;
+  }
+  main, header, footer { position: relative; z-index: 1; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* NAV */
+  header.nav {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    background: rgba(245, 241, 232, 0.7);
+    backdrop-filter: blur(8px);
+  }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); }
+  .brand-mark { width: 28px; height: 28px; background: var(--forest); position: relative; border-radius: 2px; flex-shrink: 0; }
+  .brand-mark::after {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%); width: 12px; height: 12px;
+    border: 2px solid var(--bg); border-top: 0; border-left: 0; rotate: -45deg;
+  }
+  .brand-name {
+    font-family: var(--display); font-weight: 500; font-size: 1.25rem;
+    letter-spacing: -0.01em; font-variation-settings: 'opsz' 36;
+  }
+  .back-link {
+    color: var(--ink-soft); text-decoration: none; font-size: 0.85rem;
+    font-weight: 500; transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--forest); }
+
+  /* HEADER */
+  .doc-header {
+    padding: clamp(3rem, 7vw, 5rem) 0 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 3rem;
+  }
+  .eyebrow {
+    font-family: var(--mono); font-size: 0.72rem; color: var(--forest);
+    text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 1.5rem;
+  }
+  h1.doc-title {
+    font-family: var(--display); font-weight: 350;
+    font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.05;
+    letter-spacing: -0.025em; color: var(--ink); margin: 0;
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+  }
+  .doc-meta {
+    margin-top: 1.5rem; font-family: var(--mono); font-size: 0.78rem;
+    color: var(--ink-mute); letter-spacing: 0.05em;
+  }
+
+  /* CONTENT */
+  main.content { padding-bottom: 5rem; }
+  .content h2 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(1.4rem, 2.4vw, 1.75rem); line-height: 1.2;
+    letter-spacing: -0.015em; color: var(--ink);
+    margin: 3rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+  }
+  .content h2 .num {
+    font-family: var(--mono); font-size: 0.65em; color: var(--forest);
+    margin-right: 0.6rem; font-weight: 400; letter-spacing: 0.05em;
+  }
+  .content h3 {
+    font-family: var(--sans); font-weight: 600;
+    font-size: 1rem; color: var(--ink); margin: 1.8rem 0 0.5rem;
+  }
+  .content p, .content li {
+    color: var(--ink-soft); font-size: 0.95rem;
+  }
+  .content p { margin: 0.8rem 0; }
+  .content strong { color: var(--ink); font-weight: 600; }
+  .content ul { padding-left: 1.4rem; margin: 0.8rem 0; }
+  .content li { margin: 0.4rem 0; }
+  .content a { color: var(--forest); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .content a:hover { color: var(--brass); }
+
+  /* Callout */
+  .callout {
+    background: var(--forest-pale);
+    border-left: 3px solid var(--forest);
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+  }
+  .callout strong { color: var(--forest); }
+  .callout p { margin: 0.4rem 0; font-size: 0.9rem; color: var(--ink); }
+
+  /* Tools table */
+  .tools-table {
+    width: 100%; border-collapse: collapse;
+    margin: 1rem 0; font-size: 0.85rem;
+  }
+  .tools-table th, .tools-table td {
+    text-align: left; padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tools-table th {
+    font-family: var(--mono); font-size: 0.7rem;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--ink-mute); font-weight: 500;
+  }
+  .tools-table td:first-child { font-weight: 600; color: var(--ink); }
+  .tools-table tr:last-child td { border-bottom: 0; }
+
+  /* FOOTER */
+  footer.foot {
+    border-top: 1px solid var(--rule);
+    padding: 3rem 0 2.5rem;
+    background: var(--bg-card);
+    margin-top: 4rem;
+  }
+  .foot-row {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .foot-meta { font-size: 0.8rem; color: var(--ink-mute); font-family: var(--mono); }
+  .foot-links { display: flex; gap: 1.8rem; }
+  .foot-links a {
+    font-size: 0.82rem; color: var(--ink-soft);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .foot-links a:hover { color: var(--forest); }
+  .foot-links a.active { color: var(--forest); font-weight: 600; }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 4px; border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a href="/" class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">Northmark</span>
+    </a>
+    <a href="/" class="back-link">← Back to home</a>
+  </div>
+</header>
+
+<section class="doc-header">
+  <div class="wrap">
+    <div class="eyebrow">Legal · Privacy</div>
+    <h1 class="doc-title">Privacy Policy</h1>
+    <div class="doc-meta">Effective date: 4 June 2026 · Last updated: 4 June 2026</div>
+  </div>
+</section>
+
+<main class="content">
+  <div class="wrap">
+
+    <p>
+      Northmark Agency ("<strong>Northmark</strong>," "<strong>we</strong>," "<strong>us</strong>," or "<strong>our</strong>") operates an AI-powered lead-response service for real estate professionals. We send automated SMS messages on behalf of our clients (licensed real estate agents) to consumers who have voluntarily submitted property inquiries through our clients' lead-generation channels.
+    </p>
+    <p>
+      This Privacy Policy explains what information we collect, why we collect it, how we use and protect it, and the choices and rights you have. By using our service or submitting an inquiry to one of our client agents, you agree to the practices described here.
+    </p>
+
+    <div class="callout">
+      <p><strong>Quick summary.</strong> We only message people who voluntarily submitted an inquiry to one of our client agents. Every message includes an opt-out (reply <strong>STOP</strong> to unsubscribe). We never sell your data. We use industry-standard processors (Stripe, Twilio, Anthropic, Make.com, Cloudflare) to deliver the service. You can request access to, correction of, or deletion of your information at any time by emailing <a href="mailto:privacy@northmarkagency.com">privacy@northmarkagency.com</a>.</p>
+    </div>
+
+    <h2><span class="num">01</span>Who we are and who this policy covers</h2>
+    <p>
+      <strong>Northmark Agency</strong> is the data controller for the personal information described in this policy. We provide automation services to real estate agents who are themselves the relationship party to the consumers being contacted. In some processing activities (e.g. sending an SMS at an agent's direction) we act as a data processor to the agent. In others (e.g. operating this website, managing our client roster) we act as a data controller.
+    </p>
+    <p>This policy applies to:</p>
+    <ul>
+      <li><strong>Consumers</strong> who have submitted a real estate inquiry through one of our client agents' lead-generation channels (Zillow, Realtor.com, Facebook, the agent's website, etc.) and receive automated SMS responses from us on the agent's behalf.</li>
+      <li><strong>Visitors</strong> to our website, <a href="https://northmarkagency.com">northmarkagency.com</a>.</li>
+      <li><strong>Clients and prospective clients</strong> — real estate agents who engage or evaluate Northmark services.</li>
+    </ul>
+
+    <h2><span class="num">02</span>Information we collect</h2>
+
+    <h3>From consumers who submit a property inquiry</h3>
+    <p>When you submit a property inquiry through one of our client agents' lead-generation channels, the agent's lead-source platform forwards us:</p>
+    <ul>
+      <li><strong>Name</strong> — first name and last name as you provided it</li>
+      <li><strong>Phone number</strong> — the mobile number you submitted</li>
+      <li><strong>Email address</strong> — if you provided one</li>
+      <li><strong>The content of your inquiry</strong> — the property address, your question or message, and the lead source (e.g. Zillow listing #, Facebook ad ID)</li>
+      <li><strong>Subsequent SMS conversation</strong> — your replies to our automated message, stored so the agent can take over the conversation</li>
+    </ul>
+    <p>
+      We do <strong>not</strong> purchase, scrape, or rent contact lists. Every person we message has actively submitted an inquiry to one of our client agents.
+    </p>
+
+    <h3>From website visitors</h3>
+    <p>When you visit <a href="https://northmarkagency.com">northmarkagency.com</a> we collect:</p>
+    <ul>
+      <li><strong>Standard server logs</strong> — IP address, browser type, pages visited, timestamp. Held for 90 days for security and analytics.</li>
+      <li><strong>Cookies and similar technologies</strong> — only strictly necessary cookies by default. No third-party advertising or tracking cookies.</li>
+    </ul>
+
+    <h3>From clients and prospective clients</h3>
+    <p>For client agents and prospects evaluating our service, we collect:</p>
+    <ul>
+      <li>Business name, contact person, email, phone number</li>
+      <li>Billing information processed through Stripe (we do not store full card numbers — see Section 4)</li>
+      <li>Configuration data needed to operate the service: agent voice samples, bio details, lead-source credentials (stored encrypted), CRM integration tokens</li>
+    </ul>
+
+    <h2><span class="num">03</span>How we use your information</h2>
+    <p>We use the information described above only for the following purposes:</p>
+    <ul>
+      <li><strong>To respond on behalf of our client agents.</strong> When you submit a property inquiry, we send a personalised SMS reply from the agent's dedicated phone number within approximately 60 seconds, written in the agent's tone using AI.</li>
+      <li><strong>To facilitate the conversation.</strong> Your reply is delivered to the agent so they can take over the conversation directly.</li>
+      <li><strong>To follow up.</strong> If you do not reply, we may send up to five additional follow-up messages over a six-week period. Every message includes opt-out instructions.</li>
+      <li><strong>To operate the service.</strong> We log activity for quality assurance, troubleshooting, monthly performance reporting to the agent, and abuse prevention.</li>
+      <li><strong>To bill clients and prevent fraud.</strong> Stripe processes payments and helps verify legitimate business use.</li>
+      <li><strong>To comply with law.</strong> Including TCPA (US), CAN-SPAM, CCPA/CPRA (California), and similar regulations.</li>
+    </ul>
+    <p>We do <strong>not</strong> use your information for:</p>
+    <ul>
+      <li>Advertising you on third-party platforms</li>
+      <li>Selling, renting, or sharing your data with non-essential third parties</li>
+      <li>Training AI models — your conversation content is used only to deliver the service you requested, not to train general-purpose models</li>
+    </ul>
+
+    <h2><span class="num">04</span>Third-party service providers</h2>
+    <p>
+      We use the following third parties to deliver the service. Each is bound by a written agreement requiring them to handle your information in accordance with applicable privacy laws and only for the purposes we direct.
+    </p>
+    <table class="tools-table">
+      <thead>
+        <tr><th>Provider</th><th>Purpose</th><th>Data shared</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Twilio</td>
+          <td>SMS delivery and receipt</td>
+          <td>Phone number, message content</td>
+        </tr>
+        <tr>
+          <td>Anthropic</td>
+          <td>AI-generated message text</td>
+          <td>Name, inquiry context (used to generate one message; not retained for training)</td>
+        </tr>
+        <tr>
+          <td>Make.com</td>
+          <td>Workflow orchestration (passing the inquiry from lead source to AI to SMS)</td>
+          <td>All inquiry data, in transit only</td>
+        </tr>
+        <tr>
+          <td>Stripe</td>
+          <td>Client billing (charged to the agent, not the consumer)</td>
+          <td>Client business + payment information; <em>no consumer data</em></td>
+        </tr>
+        <tr>
+          <td>Cloudflare</td>
+          <td>Website hosting, DNS, DDoS protection</td>
+          <td>Standard web access logs</td>
+        </tr>
+        <tr>
+          <td>GoHighLevel</td>
+          <td>CRM and lead-pipeline storage (per client)</td>
+          <td>Name, phone, email, message history</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Aside from the providers above and the client agent (whose behalf we are acting on), we do not share your personal information with third parties unless required by law (e.g. valid subpoena, court order) or to protect the rights, property, or safety of any person.
+    </p>
+
+    <h2><span class="num">05</span>TCPA compliance and SMS messaging</h2>
+    <p>
+      Our SMS service is designed to comply with the Telephone Consumer Protection Act ("<strong>TCPA</strong>") and similar US federal and state laws governing automated text messaging.
+    </p>
+
+    <h3>Implied consent through inquiry submission</h3>
+    <p>
+      Under the TCPA and FCC guidance, when a consumer voluntarily submits a property inquiry through a real estate lead form (whether Zillow, Realtor.com, an agent's website, or similar), they have provided <strong>implied consent</strong> to receive a follow-up communication from the agent — including by SMS — regarding the subject of the inquiry. Our service operates on that basis: we only message individuals who have voluntarily submitted such an inquiry.
+    </p>
+    <p>
+      We do <strong>not</strong> send automated marketing texts to lists of unsolicited contacts, purchased numbers, or scraped phone records.
+    </p>
+
+    <h3>Opt-out — how to stop receiving messages</h3>
+    <p>
+      Every automated SMS message we send includes a clear opt-out instruction. You may stop receiving messages at any time by replying:
+    </p>
+    <ul>
+      <li><strong>STOP</strong>, <strong>END</strong>, <strong>QUIT</strong>, <strong>UNSUBSCRIBE</strong>, or <strong>CANCEL</strong> — any of these words will halt all further automated messaging from the dedicated phone number.</li>
+    </ul>
+    <p>
+      Once you opt out, you will receive a single confirmation text acknowledging the request and no further automated messages. The opt-out is honoured immediately and is permanent for that phone number with respect to that specific agent. If you opt out and later wish to opt back in, simply reply <strong>START</strong> to the same number.
+    </p>
+
+    <h3>Help and information</h3>
+    <p>
+      Reply <strong>HELP</strong> to any message for assistance and the agent's contact details. Message and data rates may apply per your wireless carrier's plan. Message frequency varies by conversation but typically does not exceed one initial response plus up to five follow-ups over six weeks if you do not reply.
+    </p>
+
+    <h2><span class="num">06</span>Data security</h2>
+    <p>We take reasonable and appropriate administrative, technical, and physical measures to protect your information:</p>
+    <ul>
+      <li><strong>Encryption in transit</strong> — all communications between Northmark systems and third-party providers use TLS 1.2 or higher.</li>
+      <li><strong>Encryption at rest</strong> — sensitive credentials (lead-source logins, API keys, CRM tokens) are stored encrypted in a vault, never in plaintext.</li>
+      <li><strong>Access controls</strong> — only Northmark personnel with a legitimate operational need can access client and consumer data, and only through authenticated channels with audit logging.</li>
+      <li><strong>Network protection</strong> — Cloudflare provides DDoS mitigation and WAF protection for all our public-facing endpoints.</li>
+      <li><strong>Regular review</strong> — we periodically review our security practices, third-party processor agreements, and incident-response procedures.</li>
+    </ul>
+    <p>
+      No system can be guaranteed 100% secure. If we become aware of a breach affecting your personal information, we will notify you and the appropriate authorities as required by applicable law without undue delay.
+    </p>
+
+    <h2><span class="num">07</span>Data retention</h2>
+    <p>We retain personal information only as long as needed:</p>
+    <ul>
+      <li><strong>Active leads</strong> — for the duration of the client engagement plus 12 months thereafter for record-keeping and compliance with US business-record retention norms.</li>
+      <li><strong>Opt-out records</strong> — indefinitely. We retain the fact that a phone number has opted out so we never message it again.</li>
+      <li><strong>Billing records</strong> — minimum 7 years to comply with tax and accounting obligations.</li>
+      <li><strong>Server logs</strong> — 90 days.</li>
+    </ul>
+    <p>
+      When the retention period ends, we securely delete or anonymise the data.
+    </p>
+
+    <h2><span class="num">08</span>Your rights and choices</h2>
+    <p>You have the following rights regarding your personal information:</p>
+    <ul>
+      <li><strong>Access</strong> — request a copy of what we hold about you</li>
+      <li><strong>Correction</strong> — request that we correct inaccurate information</li>
+      <li><strong>Deletion</strong> — request that we delete your information, subject to legal retention obligations</li>
+      <li><strong>Opt-out of SMS</strong> — reply STOP at any time (see Section 5)</li>
+      <li><strong>Portability</strong> — request your data in a structured, machine-readable format</li>
+      <li><strong>Withdraw consent</strong> — where processing is based on consent, you can withdraw it</li>
+    </ul>
+    <p>
+      To exercise any of these rights, email <a href="mailto:privacy@northmarkagency.com">privacy@northmarkagency.com</a> from the email address you provided, or text the phone number you used. We will respond within 30 days.
+    </p>
+
+    <h3>California residents (CCPA / CPRA)</h3>
+    <p>
+      If you are a California resident, you have additional rights under the California Consumer Privacy Act ("<strong>CCPA</strong>") and California Privacy Rights Act ("<strong>CPRA</strong>"), including the right to know what personal information we collect, the right to delete, the right to opt out of any "sale" or "sharing" of personal information (Northmark does not sell or share personal information as those terms are defined), and the right to non-discrimination for exercising these rights. We do not knowingly collect personal information from children under 16.
+    </p>
+
+    <h2><span class="num">09</span>Children's privacy</h2>
+    <p>
+      Our service is intended for adult real estate consumers and licensed real estate professionals. We do not knowingly collect personal information from anyone under 18. If you believe a minor has provided us with personal information, please contact us at <a href="mailto:privacy@northmarkagency.com">privacy@northmarkagency.com</a> and we will delete it.
+    </p>
+
+    <h2><span class="num">10</span>International users</h2>
+    <p>
+      Our service is intended for use within the United States. If you access our service from outside the US, please be aware that your information may be transferred to, stored, and processed in the United States, where our servers and the offices of our service providers are located. By using our service from outside the US, you consent to the transfer.
+    </p>
+
+    <h2><span class="num">11</span>Changes to this policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time. The "Last updated" date at the top of this policy indicates the most recent revision. Material changes will be communicated by email to active clients and, for consumer-facing changes, by an updated notice on this page at least 30 days before the change takes effect.
+    </p>
+
+    <h2><span class="num">12</span>Contact us</h2>
+    <p>
+      For any questions about this Privacy Policy, to exercise your rights, or to report a concern, please contact:
+    </p>
+    <div class="callout">
+      <p><strong>Northmark Agency — Privacy Office</strong></p>
+      <p>Email: <a href="mailto:privacy@northmarkagency.com">privacy@northmarkagency.com</a></p>
+      <p>General inquiries: <a href="mailto:hello@northmarkagency.com">hello@northmarkagency.com</a></p>
+      <p>Web: <a href="https://northmarkagency.com">northmarkagency.com</a></p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a href="/" class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">Northmark</span>
+    </a>
+    <div class="foot-meta">© 2026 Northmark Agency · AI automation for real estate</div>
+    <div class="foot-links">
+      <a href="/privacy.html" class="active">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="mailto:hello@northmarkagency.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

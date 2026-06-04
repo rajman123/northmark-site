@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Northmark Agency — Respond in under 60 seconds. Even at 10pm.</title>
+<meta name="description" content="Northmark builds AI-powered lead-response systems for real estate professionals. Every inquiry gets a personalised reply in under 60 seconds, day or night, in your voice." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:        #f5f1e8;
+    --bg-card:   #fbf8f1;
+    --bg-deep:   #ece4d1;
+    --ink:       #0c1814;
+    --ink-soft:  #3a4641;
+    --ink-mute:  #6b746f;
+    --forest:    #0f3d2e;
+    --forest-2:  #1a523f;
+    --forest-pale: #e6efe9;
+    --brass:     #b08d57;
+    --brass-deep:#8a6b3d;
+    --rule:      rgba(12, 24, 20, 0.10);
+    --rule-faint:rgba(12, 24, 20, 0.05);
+    --display:   'Fraunces', 'Times New Roman', serif;
+    --sans:      'Plus Jakarta Sans', system-ui, sans-serif;
+    --mono:      'JetBrains Mono', ui-monospace, monospace;
+    --max:       1240px;
+    --gutter:    clamp(1.5rem, 4vw, 4rem);
+  }
+
+  *,*::before,*::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* Subtle paper texture — generated, very subtle */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(15, 61, 46, 0.025) 0%, transparent 24%),
+      radial-gradient(circle at 88% 22%, rgba(176, 141, 87, 0.03) 0%, transparent 30%),
+      radial-gradient(circle at 50% 92%, rgba(15, 61, 46, 0.02) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.09  0 0 0 0 0.08  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.45;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    z-index: 0;
+  }
+
+  main, header, footer, section { position: relative; z-index: 1; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* — NAV — */
+  header.nav {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    background: rgba(245, 241, 232, 0.7);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand-mark {
+    width: 28px; height: 28px;
+    background: var(--forest);
+    position: relative;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .brand-mark::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px; height: 12px;
+    border: 2px solid var(--bg);
+    border-top: 0; border-left: 0;
+    rotate: -45deg;
+  }
+  .brand-name {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    font-variation-settings: 'opsz' 36;
+  }
+  nav.links { display: flex; gap: 2.2rem; }
+  nav.links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  nav.links a:hover { color: var(--forest); }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    background: var(--forest);
+    color: var(--bg);
+    text-decoration: none;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0.005em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: var(--sans);
+  }
+  .cta-btn:hover {
+    background: var(--ink);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px -4px rgba(12, 24, 20, 0.15);
+  }
+  .cta-btn .arrow {
+    transition: transform 0.3s;
+  }
+  .cta-btn:hover .arrow { transform: translateX(3px); }
+  @media (max-width: 720px) {
+    nav.links { display: none; }
+  }
+
+  /* — HERO — */
+  .hero {
+    padding: clamp(4rem, 10vw, 9rem) 0 clamp(3rem, 6vw, 6rem);
+    position: relative;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--forest);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.1s ease forwards;
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px;
+    background: var(--forest);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+  h1.headline {
+    font-family: var(--display);
+    font-weight: 350;
+    font-size: clamp(2.6rem, 8vw, 6.4rem);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    margin: 0;
+    max-width: 1100px;
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  h1.headline em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--forest);
+    font-variation-settings: 'opsz' 144, 'SOFT' 80, 'WONK' 1;
+  }
+  h1.headline .underline-it {
+    background-image: linear-gradient(transparent 78%, var(--brass) 78%, var(--brass) 89%, transparent 89%);
+    padding: 0 4px;
+  }
+  .hero-deck {
+    margin-top: 2.2rem;
+    max-width: 640px;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  .hero-actions {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  .cta-btn.large {
+    padding: 0.95rem 1.75rem;
+    font-size: 0.95rem;
+  }
+  .cta-ghost {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 2px;
+    transition: all 0.2s;
+  }
+  .cta-ghost:hover {
+    color: var(--forest);
+    border-bottom-color: var(--forest);
+  }
+
+  /* — LIVE TICKER under hero — */
+  .ticker-frame {
+    margin-top: 4.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    padding: 1.25rem 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 24px 48px -24px rgba(12, 24, 20, 0.12);
+    max-width: 720px;
+    opacity: 0;
+    animation: fadeUp 1s 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  .ticker-icon {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: var(--forest-pale);
+    color: var(--forest);
+    display: grid; place-items: center;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .ticker-body { flex: 1; min-width: 0; }
+  .ticker-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    margin-bottom: 0.25rem;
+  }
+  .ticker-msg {
+    font-size: 0.95rem;
+    color: var(--ink);
+    line-height: 1.4;
+    height: 1.4em;
+    overflow: hidden;
+    position: relative;
+  }
+  .ticker-roll {
+    position: absolute;
+    inset: 0;
+    animation: rotateMsgs 18s steps(4) infinite;
+  }
+  .ticker-roll span {
+    display: block;
+    height: 1.4em;
+  }
+  @keyframes rotateMsgs {
+    0%, 22% { transform: translateY(0); }
+    25%, 47% { transform: translateY(-1.4em); }
+    50%, 72% { transform: translateY(-2.8em); }
+    75%, 100% { transform: translateY(-4.2em); }
+  }
+  .ticker-time {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--forest);
+    font-weight: 500;
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .ticker-time .num {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--forest);
+    display: block;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* — STATS / SOCIAL PROOF STRIP — */
+  .stats {
+    padding: clamp(3rem, 5vw, 4.5rem) 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg-card);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 4vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--forest);
+    font-variation-settings: 'opsz' 144;
+  }
+  .stat-num sup {
+    font-size: 0.45em;
+    color: var(--brass);
+    margin-left: 2px;
+  }
+  .stat-label {
+    margin-top: 0.55rem;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    line-height: 1.4;
+    max-width: 18ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  @media (max-width: 760px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; }
+  }
+
+  /* — SECTION HEAD — */
+  section.block {
+    padding: clamp(5rem, 9vw, 9rem) 0;
+  }
+  .section-num {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--forest);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  h2.section-title {
+    font-family: var(--display);
+    font-weight: 350;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin: 0 0 1rem;
+    color: var(--ink);
+    max-width: 18ch;
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+  }
+  h2.section-title em {
+    font-style: italic;
+    color: var(--forest);
+    font-variation-settings: 'opsz' 144, 'SOFT' 80;
+  }
+  .section-deck {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 56ch;
+    line-height: 1.55;
+  }
+
+  /* — PROBLEM SECTION — Side by side with editorial flow — */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+  .problem-card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    padding: 2.4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .problem-card.bad {
+    background: var(--bg-card);
+  }
+  .problem-card.bad::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: #c44545;
+  }
+  .problem-card.good {
+    background: linear-gradient(165deg, var(--forest) 0%, var(--forest-2) 100%);
+    color: var(--bg);
+  }
+  .problem-card.good::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--brass);
+  }
+  .problem-card .pc-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    opacity: 0.7;
+    margin-bottom: 1.25rem;
+  }
+  .problem-card h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin: 0 0 1.5rem;
+    letter-spacing: -0.015em;
+  }
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 1rem;
+    align-items: flex-start;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .timeline .time {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: inherit;
+    opacity: 0.6;
+    padding-top: 1px;
+  }
+  .problem-card.bad .timeline li:last-child { color: #c44545; font-weight: 500; }
+  .problem-card.good .timeline li:last-child { color: var(--brass); font-weight: 500; }
+  @media (max-width: 880px) {
+    .problem-grid { grid-template-columns: 1fr; }
+  }
+
+  /* — HOW IT WORKS — Numbered editorial steps — */
+  .steps {
+    margin-top: 4.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 110px 1fr 2fr;
+    gap: 2rem;
+    align-items: flex-start;
+    padding: 2.2rem 0;
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.3s;
+  }
+  .step:hover {
+    background: var(--bg-card);
+  }
+  .step-num {
+    font-family: var(--display);
+    font-weight: 350;
+    font-size: 2.4rem;
+    color: var(--forest);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variation-settings: 'opsz' 144;
+  }
+  .step-num::before { content: '0'; opacity: 0.3; }
+  .step-title {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    color: var(--ink);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .step-body {
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+  @media (max-width: 820px) {
+    .step {
+      grid-template-columns: 60px 1fr;
+      gap: 1.5rem;
+    }
+    .step-body { grid-column: 1 / -1; padding-left: 60px; padding-top: 0.5rem; }
+    .step-num { font-size: 1.8rem; }
+  }
+
+  /* — PACKAGES — Editorial card layout — */
+  .packages {
+    margin-top: 4.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .pkg {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  }
+  .pkg:hover {
+    transform: translateY(-4px);
+    border-color: var(--forest);
+    box-shadow: 0 24px 48px -16px rgba(12, 24, 20, 0.18);
+  }
+  .pkg.featured {
+    background: linear-gradient(170deg, var(--forest) 0%, var(--forest-2) 100%);
+    color: var(--bg);
+    border-color: var(--forest);
+    transform: translateY(-12px);
+  }
+  .pkg.featured:hover {
+    transform: translateY(-16px);
+  }
+  .pkg-badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--brass);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .pkg-name {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.6rem;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.4rem;
+    font-variation-settings: 'opsz' 144;
+  }
+  .pkg-for {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    line-height: 1.4;
+    min-height: 2.8em;
+  }
+  .pkg.featured .pkg-for { color: rgba(245, 241, 232, 0.75); }
+  .pkg-price {
+    margin: 2rem 0 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .pkg.featured .pkg-price { border-top-color: rgba(245, 241, 232, 0.15); }
+  .pkg-amt {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 2.1rem;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-variation-settings: 'opsz' 144;
+  }
+  .pkg-amt .per {
+    font-size: 0.7rem;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    margin-left: 4px;
+    font-weight: 400;
+  }
+  .pkg.featured .pkg-amt .per { color: rgba(245, 241, 232, 0.6); }
+  .pkg-setup {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--ink-mute);
+    margin-top: 0.35rem;
+    letter-spacing: 0.05em;
+  }
+  .pkg.featured .pkg-setup { color: rgba(245, 241, 232, 0.7); }
+  .pkg-features {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    flex: 1;
+  }
+  .pkg-features li {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 0.65rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+  .pkg.featured .pkg-features li { color: rgba(245, 241, 232, 0.88); }
+  .pkg-features li::before {
+    content: '';
+    width: 14px; height: 14px;
+    margin-top: 5px;
+    background: var(--forest-pale);
+    border-radius: 50%;
+    position: relative;
+  }
+  .pkg-features li.bold-row { font-weight: 600; color: var(--ink); padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); margin-bottom: 0.4rem; }
+  .pkg.featured .pkg-features li.bold-row { color: var(--bg); border-bottom-color: rgba(245, 241, 232, 0.15); }
+  .pkg.featured .pkg-features li::before { background: rgba(176, 141, 87, 0.4); }
+  .pkg-features li::after {
+    content: '✓';
+    position: absolute;
+    color: var(--forest);
+    font-size: 9px;
+    margin-left: 3px;
+    margin-top: 3px;
+    font-weight: 700;
+  }
+  .pkg.featured .pkg-features li::after { color: var(--brass); }
+  .pkg-cta {
+    margin-top: 2rem;
+    display: block;
+    text-align: center;
+    padding: 0.9rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.25s;
+  }
+  .pkg-cta:hover {
+    background: var(--forest);
+    transform: translateY(-1px);
+  }
+  .pkg.featured .pkg-cta {
+    background: var(--brass);
+    color: var(--ink);
+  }
+  .pkg.featured .pkg-cta:hover {
+    background: var(--bg);
+    color: var(--ink);
+  }
+  @media (max-width: 960px) {
+    .packages { grid-template-columns: 1fr; }
+    .pkg.featured { transform: none; }
+    .pkg.featured:hover { transform: translateY(-4px); }
+  }
+
+  /* — RESULTS — */
+  .results-grid {
+    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  .result-card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    padding: 2rem 1.5rem;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 100% 0%, var(--forest-pale) 0%, transparent 50%);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .result-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--forest-pale);
+    display: grid; place-items: center;
+    margin-bottom: 1.2rem;
+    color: var(--forest);
+  }
+  .result-num {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.85rem;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    font-variation-settings: 'opsz' 144;
+  }
+  .result-num em { color: var(--forest); font-style: normal; }
+  .result-label {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+  @media (max-width: 880px) {
+    .results-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 500px) {
+    .results-grid { grid-template-columns: 1fr; }
+  }
+
+  /* — ROI CALLOUT — */
+  .roi-callout {
+    margin-top: 4rem;
+    background: var(--bg-deep);
+    border: 1px solid var(--rule);
+    border-radius: 22px;
+    padding: clamp(2.5rem, 5vw, 4rem);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .roi-callout::before {
+    content: '"';
+    position: absolute;
+    top: -10px; left: 30px;
+    font-family: var(--display);
+    font-size: 8rem;
+    color: var(--forest);
+    opacity: 0.1;
+    line-height: 1;
+    font-variation-settings: 'opsz' 144;
+  }
+  .roi-text {
+    font-family: var(--display);
+    font-weight: 350;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1.3;
+    color: var(--ink);
+    max-width: 50ch;
+    margin: 0 auto;
+    letter-spacing: -0.015em;
+    font-variation-settings: 'opsz' 144, 'SOFT' 50;
+  }
+  .roi-text strong {
+    font-weight: 500;
+    color: var(--forest);
+  }
+
+  /* — PROCESS — */
+  .process {
+    margin-top: 4.5rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .process-step {
+    position: relative;
+    padding: 0 1rem 0 0;
+  }
+  .process-step::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--rule);
+  }
+  .process-step:last-child::before {
+    background: linear-gradient(to right, var(--rule) 30%, transparent 100%);
+  }
+  .process-step::after {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: 0;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--forest);
+    border: 2px solid var(--bg);
+  }
+  .process-step .ps-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--forest);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding-top: 56px;
+    margin-bottom: 0.6rem;
+  }
+  .process-step .ps-title {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .process-step .ps-body {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  @media (max-width: 860px) {
+    .process { grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; }
+  }
+  @media (max-width: 540px) {
+    .process { grid-template-columns: 1fr; }
+  }
+
+  /* — TIMELINE BANNER — */
+  .timeline-banner {
+    margin-top: 4rem;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 16px;
+    padding: 1.6rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .timeline-banner .tb-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 0.25rem;
+  }
+  .timeline-banner .tb-msg {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    font-variation-settings: 'opsz' 144;
+  }
+  .timeline-banner .tb-msg strong {
+    color: var(--brass);
+    font-weight: 500;
+  }
+
+  /* — FAQ — */
+  .faq-list {
+    margin-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--rule);
+  }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.6rem 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.15rem;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    transition: color 0.2s;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary:hover { color: var(--forest); }
+  .faq-icon {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: transform 0.3s, background 0.3s;
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--forest);
+  }
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+    background: var(--forest);
+    color: var(--bg);
+  }
+  .faq-answer {
+    padding: 0 0 1.8rem;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    line-height: 1.6;
+    max-width: 60ch;
+  }
+
+  /* — FINAL CTA — */
+  .final-cta {
+    padding: clamp(5rem, 9vw, 10rem) 0;
+    text-align: center;
+  }
+  .final-cta h2 {
+    font-family: var(--display);
+    font-weight: 350;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.2rem;
+    color: var(--ink);
+    max-width: 18ch;
+    margin-left: auto;
+    margin-right: auto;
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+  }
+  .final-cta h2 em {
+    font-style: italic;
+    color: var(--forest);
+    font-variation-settings: 'opsz' 144, 'SOFT' 80;
+  }
+  .final-cta p {
+    max-width: 48ch;
+    margin: 0 auto 2.5rem;
+    color: var(--ink-soft);
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+
+  /* — FOOTER — */
+  footer.foot {
+    border-top: 1px solid var(--rule);
+    padding: 3rem 0 2.5rem;
+    background: var(--bg-card);
+  }
+  .foot-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .foot-meta {
+    font-size: 0.8rem;
+    color: var(--ink-mute);
+    font-family: var(--mono);
+  }
+  .foot-links {
+    display: flex;
+    gap: 1.8rem;
+  }
+  .foot-links a {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .foot-links a:hover { color: var(--forest); }
+
+  /* — RULE — */
+  .rule {
+    height: 1px;
+    width: 100%;
+    background: var(--rule);
+  }
+
+  /* small accessibility: visible focus */
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  /* prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-row">
+    <a href="#" class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">Northmark</span>
+    </a>
+    <nav class="links">
+      <a href="#how">How it works</a>
+      <a href="#packages">Packages</a>
+      <a href="#results">Results</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#book" class="cta-btn">
+      Book a call <span class="arrow">→</span>
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">
+      <span class="dot"></span>
+      <span>AI Lead Response · For Real Estate Professionals</span>
+    </div>
+    <h1 class="headline">
+      Respond to every lead in <em>under 60 seconds.</em><br />
+      Even at <span class="underline-it">10pm.</span>
+    </h1>
+    <p class="hero-deck">
+      The average agent replies in 5–6 hours. The lead has already signed with someone else by then. Northmark gives you an AI that texts back instantly — in your voice, from your number — so no inquiry ever goes cold while you're at a showing, asleep, or living a life.
+    </p>
+    <div class="hero-actions">
+      <a href="#book" class="cta-btn large">
+        Book a discovery call <span class="arrow">→</span>
+      </a>
+      <a href="#how" class="cta-ghost">See how it works</a>
+    </div>
+
+    <!-- live ticker -->
+    <div class="ticker-frame">
+      <div class="ticker-icon">N</div>
+      <div class="ticker-body">
+        <div class="ticker-label">Live · Last 4 responses</div>
+        <div class="ticker-msg">
+          <div class="ticker-roll">
+            <span>Zillow inquiry from <strong>Marcus</strong> · 412 Oak St → responded</span>
+            <span>Facebook lead from <strong>Priya</strong> · "downtown condos" → responded</span>
+            <span>Website form from <strong>Jordan</strong> · 7 Pine View → responded</span>
+            <span>Realtor.com from <strong>Kayla</strong> · open house follow-up → responded</span>
+          </div>
+        </div>
+      </div>
+      <div class="ticker-time">
+        <span class="num">47s</span>
+        <span>response<br/>average</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num">80<sup>%</sup></div>
+        <div class="stat-label">more likely to convert when contacted within 5 minutes</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">&lt;60<sup>s</sup></div>
+        <div class="stat-label">Northmark's average lead response time, 24/7</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3–5×</div>
+        <div class="stat-label">improvement in reply rate within the first 30 days</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">10–14<sup>d</sup></div>
+        <div class="stat-label">from signed agreement to fully live system</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="block" id="problem">
+  <div class="wrap">
+    <span class="section-num">01 — The problem</span>
+    <h2 class="section-title">Most leads don't get lost. <em>They get out-waited.</em></h2>
+    <p class="section-deck">
+      You spend hundreds a month on Zillow and Facebook ads. The leads are there. What's missing is the response speed. By the time you reach the phone, two other agents have already replied. Speed is the new conversion lever — and it's the one nobody is solving at small-team scale.
+    </p>
+
+    <div class="problem-grid">
+      <div class="problem-card bad">
+        <div class="pc-label">Without Northmark</div>
+        <h3>The 10pm lead you'll never close</h3>
+        <ul class="timeline">
+          <li><span class="time">10:00 pm</span><span>New lead arrives via Zillow — you're putting kids to bed</span></li>
+          <li><span class="time">10:03 pm</span><span>A competing agent's automated system replies first</span></li>
+          <li><span class="time">10:18 pm</span><span>Lead has a conversation, books a showing with them</span></li>
+          <li><span class="time">8:00 am</span><span>You call back. Lead already signed elsewhere.</span></li>
+        </ul>
+      </div>
+      <div class="problem-card good">
+        <div class="pc-label">With Northmark</div>
+        <h3>The same 10pm lead becomes a Tuesday showing</h3>
+        <ul class="timeline">
+          <li><span class="time">10:00 pm</span><span>Lead arrives via Zillow — Northmark texts back in your voice</span></li>
+          <li><span class="time">10:01 pm</span><span>Lead replies. Conversation lives in your CRM.</span></li>
+          <li><span class="time">10:14 pm</span><span>Showing booked for Tuesday afternoon</span></li>
+          <li><span class="time">8:00 am</span><span>You wake up to a warm, engaged prospect ready to meet</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="block" id="how" style="background: var(--bg-card); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);">
+  <div class="wrap">
+    <span class="section-num">02 — How it works</span>
+    <h2 class="section-title">From inquiry to <em>conversation,</em> in six steps.</h2>
+    <p class="section-deck">
+      Every message reads exactly like you wrote it. We train the AI on your sample texts, your tone, your market — then we wire it to every lead source you use. You take over the moment a prospect replies.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3 class="step-title">A lead submits an inquiry</h3>
+        <div class="step-body">Zillow, Realtor.com, your website, Facebook — every source you have, connected directly to the system.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3 class="step-title">The system captures the lead instantly</h3>
+        <div class="step-body">Name, phone, the property they asked about, their full message — all parsed and stored before they can refresh the page.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3 class="step-title">AI writes a response in your voice</h3>
+        <div class="step-body">Trained on your sample texts and bio. References their name, the specific property, sounds exactly like you wrote it. No "Hi there, I noticed you were interested" templates — ever.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3 class="step-title">Text sent in under 60 seconds</h3>
+        <div class="step-body">From your dedicated local phone number. Day or night, weekend, holiday — it doesn't matter. The system never sleeps.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <h3 class="step-title">The lead replies thinking you're just responsive</h3>
+        <div class="step-body">Their reply comes straight to you. You take the conversation from there — from a position of strength with a prospect who's already engaged.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <h3 class="step-title">No-reply leads get nurtured automatically</h3>
+        <div class="step-body">Six-week sequence of personalised follow-ups — day 2, 5, 10, 21, 35. No lead ever goes cold. No one ever falls through a crack.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="block" id="packages">
+  <div class="wrap">
+    <span class="section-num">03 — Service packages</span>
+    <h2 class="section-title">Three packages. <em>You pick where you are.</em></h2>
+    <p class="section-deck">
+      All packages are managed entirely by us. You don't configure anything. You don't learn new software. You take leads and close them — we run the system that gets them to you fast.
+    </p>
+
+    <div class="packages">
+      <div class="pkg">
+        <h3 class="pkg-name">Starter</h3>
+        <p class="pkg-for">Solo agents who want to stop losing leads to slow response times.</p>
+        <div class="pkg-price">
+          <div class="pkg-amt">$800 – $1,200<span class="per">/mo</span></div>
+          <div class="pkg-setup">+ $1,500 one-time setup</div>
+        </div>
+        <ul class="pkg-features">
+          <li class="bold-row">Lead response in under 60 seconds, 24/7</li>
+          <li>6-week automated follow-up sequence for non-responders</li>
+          <li>AI listing description generator for the MLS</li>
+          <li>Lead pipeline + contact management, fully configured</li>
+          <li>Dedicated local phone number for your market</li>
+          <li>Monthly performance report</li>
+        </ul>
+        <a href="#book" class="pkg-cta">Start with Starter →</a>
+      </div>
+
+      <div class="pkg featured">
+        <span class="pkg-badge">Most popular</span>
+        <h3 class="pkg-name">Growth</h3>
+        <p class="pkg-for">Established agents and small teams ready to fully automate the pipeline.</p>
+        <div class="pkg-price">
+          <div class="pkg-amt">$2,000 – $2,500<span class="per">/mo</span></div>
+          <div class="pkg-setup">+ $3,000 one-time setup</div>
+        </div>
+        <ul class="pkg-features">
+          <li class="bold-row">Everything in Starter, plus —</li>
+          <li>Showing coordinator that books, confirms, and reminds</li>
+          <li>Post-close referral engine — keeps past clients warm</li>
+          <li>Social media content pipeline (listings, price drops, solds)</li>
+          <li>Lead scoring — hot prospects rise to the top</li>
+          <li>Bi-weekly strategy call</li>
+        </ul>
+        <a href="#book" class="pkg-cta">Book Growth strategy call →</a>
+      </div>
+
+      <div class="pkg">
+        <h3 class="pkg-name">Elite</h3>
+        <p class="pkg-for">Top producers, teams, and brokerages who want full-stack automation.</p>
+        <div class="pkg-price">
+          <div class="pkg-amt">$4,000 – $5,000<span class="per">/mo</span></div>
+          <div class="pkg-setup">+ $6,000 one-time setup</div>
+        </div>
+        <ul class="pkg-features">
+          <li class="bold-row">Everything in Growth, plus —</li>
+          <li>AI buyer assistant — round-the-clock listing Q&A</li>
+          <li>Transaction document tracker that chases missing paperwork</li>
+          <li>Contract data extraction from PDFs into your CRM</li>
+          <li>Custom monthly market update newsletter, segmented</li>
+          <li>Weekly call + dedicated account manager · same-day support</li>
+        </ul>
+        <a href="#book" class="pkg-cta">Talk to Elite team →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="block" id="results" style="background: var(--bg-card); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);">
+  <div class="wrap">
+    <span class="section-num">04 — What to expect</span>
+    <h2 class="section-title">The numbers you can plan around.</h2>
+    <p class="section-deck">
+      Results vary by market and lead volume, but agents on the Northmark system reliably see these in the first 30–60 days.
+    </p>
+
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="result-num">5–6 hrs <em>→ &lt;60s</em></div>
+        <div class="result-label">Lead response time</div>
+      </div>
+      <div class="result-card">
+        <div class="result-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <div class="result-num"><em>3–5×</em></div>
+        <div class="result-label">Improvement in lead reply rate within 30 days</div>
+      </div>
+      <div class="result-card">
+        <div class="result-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5"/><path d="M5 9v11h14V9"/><path d="M9 22V12h6v10"/></svg>
+        </div>
+        <div class="result-num"><em>+1 to +3</em></div>
+        <div class="result-label">Additional closings per month from previously lost leads</div>
+      </div>
+      <div class="result-card">
+        <div class="result-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="result-num"><em>5–10 hrs</em></div>
+        <div class="result-label">Time saved per week on manual follow-up and admin</div>
+      </div>
+    </div>
+
+    <div class="roi-callout">
+      <p class="roi-text">
+        In a market where the average residential commission is $10,000–$30,000, recapturing even <strong>one deal per month</strong> that would otherwise have gone cold represents a return of <strong>10–30× the monthly investment.</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="block" id="process">
+  <div class="wrap">
+    <span class="section-num">05 — Getting started</span>
+    <h2 class="section-title">We handle the build. <em>You handle the leads.</em></h2>
+    <p class="section-deck">
+      All we need from you is sixty minutes for the onboarding call and a few pieces of information. We do everything else — and we show you exactly how the system speaks for you before anything goes live.
+    </p>
+
+    <div class="process">
+      <div class="process-step">
+        <div class="ps-num">Phase 01</div>
+        <h3 class="ps-title">Onboarding call</h3>
+        <p class="ps-body">60 minutes on Zoom. We learn your voice, your workflow, your market, your goals.</p>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">Phase 02</div>
+        <h3 class="ps-title">We build</h3>
+        <p class="ps-body">Setup, integrations, voice training, dedicated number. You don't lift a finger during this phase.</p>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">Phase 03</div>
+        <h3 class="ps-title">Review &amp; approve</h3>
+        <p class="ps-body">We show you exactly how the AI sounds. You approve every tone and template before going live.</p>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">Phase 04</div>
+        <h3 class="ps-title">Go live</h3>
+        <p class="ps-body">System activates. Every new lead gets an instant, personalised response. We monitor everything.</p>
+      </div>
+    </div>
+
+    <div class="timeline-banner">
+      <div>
+        <div class="tb-label">Total timeline</div>
+        <div class="tb-msg">From signed agreement to live system in <strong>10–14 days.</strong></div>
+      </div>
+      <a href="#book" class="cta-btn large">Start onboarding <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="block" id="faq" style="background: var(--bg-card); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);">
+  <div class="wrap">
+    <span class="section-num">06 — Common questions</span>
+    <h2 class="section-title">The questions we get on every discovery call.</h2>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Will my leads know this is automated? <span class="faq-icon">+</span></summary>
+        <div class="faq-answer">
+          No. Every message is written in your voice, with your name, referencing their specific inquiry. It reads exactly as if you wrote it personally. The only standard addition is the legal opt-out line required for any business text messaging in the US (the same line banks and airlines include in their automated texts).
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>What happens when a lead replies? <span class="faq-icon">+</span></summary>
+        <div class="faq-answer">
+          Their reply comes directly to you. The system warms the lead — you close them. You take over the conversation from a position of strength with a prospect who is already engaged and expecting to hear from you.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need to learn any new software? <span class="faq-icon">+</span></summary>
+        <div class="faq-answer">
+          No. We handle all of the technology. You have access to a simple dashboard to see your leads and conversations, but you do not need to configure or manage anything.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Is there a contract? <span class="faq-icon">+</span></summary>
+        <div class="faq-answer">
+          There is a 3-month initial commitment to give the system enough time to show meaningful results. After that it's month to month with 30 days notice to cancel. We're confident enough in the results that we don't need to lock you in long term.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>What if I already use a CRM like Follow Up Boss or kvCORE? <span class="faq-icon">+</span></summary>
+        <div class="faq-answer">
+          We can integrate with your existing CRM in most cases rather than replacing it. This is assessed during the onboarding call. Our goal is to work with what you already have, not force a migration.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Is this legal? <span class="faq-icon">+</span></summary>
+        <div class="faq-answer">
+          Yes. All automated messages are sent only to leads who have submitted a voluntary inquiry — constituting implied consent under US law. All messages include legally required opt-out language and comply with TCPA regulations.
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="book">
+  <div class="wrap">
+    <span class="section-num" style="color: var(--brass);">07 — The next step</span>
+    <h2>The next lead you lose <em>could be the one</em> that closes.</h2>
+    <p>
+      Twenty minutes on Zoom. We confirm the right package for your situation, walk through anything unclear, and either get to work or you decide it's not the right fit. Either way, you'll know more than you did this morning.
+    </p>
+    <a href="#" class="cta-btn large">Book your discovery call <span class="arrow">→</span></a>
+    <div style="margin-top: 1.5rem;">
+      <a href="mailto:hello@northmarkagency.com" class="cta-ghost">Or reply via email — hello@northmarkagency.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a href="#" class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">Northmark</span>
+    </a>
+    <div class="foot-meta">© 2026 Northmark Agency · AI automation for real estate</div>
+    <div class="foot-links">
+      <a href="/privacy.html">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="mailto:hello@northmarkagency.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
