@@ -12,14 +12,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg:        #f5f1e8;
-    --bg-card:   #fbf8f1;
-    --bg-deep:   #ece4d1;
-    --ink:       #0c1814;
-    --ink-soft:  #3a4641;
-    --ink-mute:  #6b746f;
-    --forest:    #0f3d2e;
-    --forest-pale: #e6efe9;
+    --bg:        #ffffff;
+    --bg-card:   #f6f9fd;
+    --bg-deep:   #e6eef9;
+    --ink:       #0b1a2e;
+    --ink-soft:  #2c3e57;
+    --ink-mute:  #6a7689;
+    --brand:     #1a5fa8;
+    --brand-2:   #134680;
+    --brand-pale:#e6eef9;
     --brass:     #b08d57;
     --rule:      rgba(12, 24, 20, 0.10);
     --display:   'Fraunces', 'Times New Roman', serif;
@@ -46,7 +47,7 @@
     content: '';
     position: fixed; inset: 0;
     background-image:
-      radial-gradient(circle at 12% 8%, rgba(15, 61, 46, 0.025) 0%, transparent 24%),
+      radial-gradient(circle at 12% 8%, rgba(26, 95, 168, 0.025) 0%, transparent 24%),
       radial-gradient(circle at 88% 22%, rgba(176, 141, 87, 0.03) 0%, transparent 30%);
     pointer-events: none; z-index: 0;
   }
@@ -57,7 +58,7 @@
   header.nav {
     padding: 1.5rem 0;
     border-bottom: 1px solid var(--rule);
-    background: rgba(245, 241, 232, 0.7);
+    background: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(8px);
   }
   .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
@@ -76,7 +77,7 @@
     color: var(--ink-soft); text-decoration: none; font-size: 0.85rem;
     font-weight: 500; transition: color 0.2s;
   }
-  .back-link:hover { color: var(--forest); }
+  .back-link:hover { color: var(--brand); }
 
   /* HEADER */
   .doc-header {
@@ -85,7 +86,7 @@
     margin-bottom: 3rem;
   }
   .eyebrow {
-    font-family: var(--mono); font-size: 0.72rem; color: var(--forest);
+    font-family: var(--mono); font-size: 0.72rem; color: var(--brand);
     text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 1.5rem;
   }
   h1.doc-title {
@@ -109,7 +110,7 @@
     font-variation-settings: 'opsz' 144, 'SOFT' 30;
   }
   .content h2 .num {
-    font-family: var(--mono); font-size: 0.65em; color: var(--forest);
+    font-family: var(--mono); font-size: 0.65em; color: var(--brand);
     margin-right: 0.6rem; font-weight: 400; letter-spacing: 0.05em;
   }
   .content h3 {
@@ -123,18 +124,18 @@
   .content strong { color: var(--ink); font-weight: 600; }
   .content ul { padding-left: 1.4rem; margin: 0.8rem 0; }
   .content li { margin: 0.4rem 0; }
-  .content a { color: var(--forest); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .content a { color: var(--brand); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .content a:hover { color: var(--brass); }
 
   /* Callout */
   .callout {
-    background: var(--forest-pale);
-    border-left: 3px solid var(--forest);
+    background: var(--brand-pale);
+    border-left: 3px solid var(--brand);
     padding: 1.2rem 1.5rem;
     margin: 1.5rem 0;
     border-radius: 4px;
   }
-  .callout strong { color: var(--forest); }
+  .callout strong { color: var(--brand); }
   .callout p { margin: 0.4rem 0; font-size: 0.9rem; color: var(--ink); }
 
   /* Tools table */
@@ -171,11 +172,11 @@
     font-size: 0.82rem; color: var(--ink-soft);
     text-decoration: none; transition: color 0.2s;
   }
-  .foot-links a:hover { color: var(--forest); }
-  .foot-links a.active { color: var(--forest); font-weight: 600; }
+  .foot-links a:hover { color: var(--brand); }
+  .foot-links a.active { color: var(--brand); font-weight: 600; }
 
   a:focus-visible, button:focus-visible {
-    outline: 2px solid var(--forest);
+    outline: 2px solid var(--brand);
     outline-offset: 4px; border-radius: 4px;
   }
 </style>
