@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Terms of Service — Northmark Agency</title>
+<meta name="description" content="Northmark Agency's Terms of Service — the agreement governing use of our AI-powered lead-response service for real estate professionals." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:        #f5f1e8;
+    --bg-card:   #fbf8f1;
+    --bg-deep:   #ece4d1;
+    --ink:       #0c1814;
+    --ink-soft:  #3a4641;
+    --ink-mute:  #6b746f;
+    --forest:    #0f3d2e;
+    --forest-pale: #e6efe9;
+    --brass:     #b08d57;
+    --rule:      rgba(12, 24, 20, 0.10);
+    --display:   'Fraunces', 'Times New Roman', serif;
+    --sans:      'Plus Jakarta Sans', system-ui, sans-serif;
+    --mono:      'JetBrains Mono', ui-monospace, monospace;
+    --max:       820px;
+    --gutter:    clamp(1.5rem, 4vw, 3rem);
+  }
+  *,*::before,*::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-size: 16px; line-height: 1.65;
+    font-weight: 400; -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(15, 61, 46, 0.025) 0%, transparent 24%),
+      radial-gradient(circle at 88% 22%, rgba(176, 141, 87, 0.03) 0%, transparent 30%);
+    pointer-events: none; z-index: 0;
+  }
+  main, header, footer { position: relative; z-index: 1; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  header.nav {
+    padding: 1.5rem 0; border-bottom: 1px solid var(--rule);
+    background: rgba(245, 241, 232, 0.7); backdrop-filter: blur(8px);
+  }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); }
+  .brand-mark { width: 28px; height: 28px; background: var(--forest); position: relative; border-radius: 2px; flex-shrink: 0; }
+  .brand-mark::after {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%); width: 12px; height: 12px;
+    border: 2px solid var(--bg); border-top: 0; border-left: 0; rotate: -45deg;
+  }
+  .brand-name {
+    font-family: var(--display); font-weight: 500; font-size: 1.25rem;
+    letter-spacing: -0.01em; font-variation-settings: 'opsz' 36;
+  }
+  .back-link {
+    color: var(--ink-soft); text-decoration: none; font-size: 0.85rem;
+    font-weight: 500; transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--forest); }
+  .doc-header {
+    padding: clamp(3rem, 7vw, 5rem) 0 1.5rem;
+    border-bottom: 1px solid var(--rule); margin-bottom: 3rem;
+  }
+  .eyebrow {
+    font-family: var(--mono); font-size: 0.72rem; color: var(--forest);
+    text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 1.5rem;
+  }
+  h1.doc-title {
+    font-family: var(--display); font-weight: 350;
+    font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.05;
+    letter-spacing: -0.025em; color: var(--ink); margin: 0;
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+  }
+  .doc-meta {
+    margin-top: 1.5rem; font-family: var(--mono); font-size: 0.78rem;
+    color: var(--ink-mute); letter-spacing: 0.05em;
+  }
+  main.content { padding-bottom: 5rem; }
+  .content h2 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(1.4rem, 2.4vw, 1.75rem); line-height: 1.2;
+    letter-spacing: -0.015em; color: var(--ink);
+    margin: 3rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+  }
+  .content h2 .num {
+    font-family: var(--mono); font-size: 0.65em; color: var(--forest);
+    margin-right: 0.6rem; font-weight: 400; letter-spacing: 0.05em;
+  }
+  .content h3 {
+    font-family: var(--sans); font-weight: 600;
+    font-size: 1rem; color: var(--ink); margin: 1.8rem 0 0.5rem;
+  }
+  .content p, .content li { color: var(--ink-soft); font-size: 0.95rem; }
+  .content p { margin: 0.8rem 0; }
+  .content strong { color: var(--ink); font-weight: 600; }
+  .content ul { padding-left: 1.4rem; margin: 0.8rem 0; }
+  .content li { margin: 0.4rem 0; }
+  .content a { color: var(--forest); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .content a:hover { color: var(--brass); }
+  .callout {
+    background: var(--forest-pale); border-left: 3px solid var(--forest);
+    padding: 1.2rem 1.5rem; margin: 1.5rem 0; border-radius: 4px;
+  }
+  .callout strong { color: var(--forest); }
+  .callout p { margin: 0.4rem 0; font-size: 0.9rem; color: var(--ink); }
+  footer.foot {
+    border-top: 1px solid var(--rule); padding: 3rem 0 2.5rem;
+    background: var(--bg-card); margin-top: 4rem;
+  }
+  .foot-row {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .foot-meta { font-size: 0.8rem; color: var(--ink-mute); font-family: var(--mono); }
+  .foot-links { display: flex; gap: 1.8rem; }
+  .foot-links a {
+    font-size: 0.82rem; color: var(--ink-soft);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .foot-links a:hover { color: var(--forest); }
+  .foot-links a.active { color: var(--forest); font-weight: 600; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--forest); outline-offset: 4px; border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a href="/" class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">Northmark</span>
+    </a>
+    <a href="/" class="back-link">← Back to home</a>
+  </div>
+</header>
+
+<section class="doc-header">
+  <div class="wrap">
+    <div class="eyebrow">Legal · Terms</div>
+    <h1 class="doc-title">Terms of Service</h1>
+    <div class="doc-meta">Effective date: 4 June 2026 · Last updated: 4 June 2026</div>
+  </div>
+</section>
+
+<main class="content">
+  <div class="wrap">
+
+    <p>
+      These Terms of Service ("<strong>Terms</strong>") govern your access to and use of services provided by Northmark Agency ("<strong>Northmark</strong>," "<strong>we</strong>," "<strong>us</strong>," or "<strong>our</strong>"), including our AI-powered lead-response platform for real estate professionals (the "<strong>Service</strong>"). By engaging Northmark, signing a service agreement, or otherwise using our Service, you ("<strong>Client</strong>") agree to these Terms.
+    </p>
+
+    <div class="callout">
+      <p><strong>Plain summary.</strong> You hire us to send AI-personalised SMS responses to your real estate leads. We charge a one-time setup fee + monthly retainer based on your package. There's a 3-month initial commitment, then month-to-month with 30 days notice. We guarantee deliverables (under-60-second response time, system uptime) — not specific revenue outcomes, which depend on you closing the leads we deliver. Read on for the details.</p>
+    </div>
+
+    <h2><span class="num">01</span>Eligibility and account</h2>
+    <p>
+      To use the Service, you must be a licensed real estate agent or brokerage authorised to do business in the United States, at least 18 years of age, and capable of entering into a binding contract. You confirm that the information you provide to us during onboarding (license number, brokerage details, contact information, billing information) is accurate and that you will keep it updated.
+    </p>
+    <p>
+      You are responsible for maintaining the confidentiality of any credentials we issue and for all activity that occurs under your account. Notify us immediately at <a href="mailto:hello@northmarkagency.com">hello@northmarkagency.com</a> if you believe your account has been compromised.
+    </p>
+
+    <h2><span class="num">02</span>Description of the Service</h2>
+    <p>
+      Northmark provides an automated lead-response system that:
+    </p>
+    <ul>
+      <li>Receives lead inquiries from sources you designate (Zillow, Realtor.com, Facebook, your website, etc.)</li>
+      <li>Generates personalised SMS replies using third-party AI providers (currently Anthropic), trained on samples of your voice and tone</li>
+      <li>Sends those replies from a dedicated local phone number we provision through Twilio on your behalf</li>
+      <li>Routes consumer replies directly to you for human follow-up</li>
+      <li>Maintains a sequence of follow-up messages for non-responsive leads</li>
+      <li>Provides a dashboard, performance reports, and ongoing strategy support per your service tier</li>
+    </ul>
+    <p>
+      The exact features included depend on the package you select (Starter, Growth, or Elite, as described on <a href="https://northmarkagency.com">northmarkagency.com</a>). We may add, modify, or remove features over time; we will provide at least 30 days notice of any material reduction in service.
+    </p>
+
+    <h2><span class="num">03</span>Fees and payment</h2>
+
+    <h3>Setup fee</h3>
+    <p>
+      A one-time setup fee is due in full before we begin onboarding work. The amount depends on the package selected and is specified in your service agreement. Setup work begins after the setup fee is received.
+    </p>
+
+    <h3>Monthly retainer</h3>
+    <p>
+      A recurring monthly retainer applies for the duration of the engagement. The amount depends on the package selected and is specified in your service agreement. The first monthly payment is due on the go-live date (the date your system activates), and subsequent payments are due on the same day of each following month.
+    </p>
+
+    <h3>Payment method</h3>
+    <p>
+      All payments are processed by Stripe. By providing payment information, you authorise us to charge the applicable amounts at the agreed cadence. You are responsible for keeping your payment information current.
+    </p>
+
+    <h3>Late payments</h3>
+    <p>
+      Payments more than 7 days overdue may result in suspension of the Service. Payments more than 30 days overdue may result in termination of the engagement and referral of the outstanding balance for collection.
+    </p>
+
+    <h3>Refunds</h3>
+    <p>
+      Setup fees are non-refundable once onboarding work begins. Monthly retainers are non-refundable for the month in which the Service was provided. We will issue pro-rated refunds for any prepaid period beyond the effective termination date.
+    </p>
+
+    <h3>Taxes</h3>
+    <p>
+      Fees are exclusive of any applicable sales, use, value-added, or similar taxes, which you are responsible for paying except where we are required by law to collect them on your behalf.
+    </p>
+
+    <h2><span class="num">04</span>Term and termination</h2>
+
+    <h3>Initial commitment</h3>
+    <p>
+      The engagement is for an initial term of three (3) months from the go-live date. This commitment exists because the Service requires time to demonstrate meaningful results (typically 30-60 days for full benefit).
+    </p>
+
+    <h3>Renewal</h3>
+    <p>
+      After the initial three-month term, the engagement automatically continues on a month-to-month basis at the same monthly retainer rate, unless either party terminates as described below.
+    </p>
+
+    <h3>Termination by Client</h3>
+    <p>
+      After the initial term, you may terminate the engagement at any time by providing at least 30 days written notice to <a href="mailto:hello@northmarkagency.com">hello@northmarkagency.com</a>. Termination takes effect at the end of the 30-day notice period; the Service continues during the notice period and you remain responsible for the corresponding monthly retainer.
+    </p>
+
+    <h3>Termination by Northmark</h3>
+    <p>
+      We may terminate the engagement immediately upon written notice if you:
+    </p>
+    <ul>
+      <li>Materially breach these Terms or your service agreement and do not cure the breach within 14 days of written notice</li>
+      <li>Fail to pay any amount due for more than 30 days</li>
+      <li>Use the Service in a manner that violates TCPA, CCPA, state consumer-protection laws, anti-spam regulations, or any other applicable law</li>
+      <li>Use the Service to harass, defraud, or otherwise harm any consumer</li>
+      <li>Become insolvent, file for bankruptcy, or cease to be authorised to operate as a real estate professional</li>
+    </ul>
+
+    <h3>Effect of termination</h3>
+    <p>
+      Upon termination: (a) your access to the Service ends; (b) we cease sending automated messages on your behalf; (c) we return or delete your data per Section 8; (d) any obligations that by their nature should survive termination (payment of fees through termination, indemnification, limitation of liability, confidentiality) survive.
+    </p>
+
+    <h2><span class="num">05</span>Acceptable use</h2>
+    <p>
+      You agree to use the Service only for lawful purposes and in accordance with these Terms. Specifically, you agree NOT to:
+    </p>
+    <ul>
+      <li>Upload, import, or otherwise direct the Service to message any lead list that was purchased, scraped, harvested, or otherwise obtained without the lead's voluntary inquiry to a real estate listing or property</li>
+      <li>Use the Service in a manner that violates the Telephone Consumer Protection Act (TCPA), the CAN-SPAM Act, state SMS regulations, or any equivalent foreign law</li>
+      <li>Misrepresent the source, purpose, or content of any message sent via the Service</li>
+      <li>Use the Service for any purpose other than responding to real estate lead inquiries (e.g. no political messaging, no unrelated commercial promotions)</li>
+      <li>Disable, bypass, or attempt to circumvent any opt-out or unsubscribe mechanism</li>
+      <li>Reverse-engineer, decompile, or extract our AI prompts, workflows, or proprietary configurations</li>
+      <li>Resell, sublicense, or white-label the Service to third parties without our written consent</li>
+    </ul>
+    <p>
+      You acknowledge that you remain responsible for all messages sent on your behalf via the Service and for compliance with all applicable laws governing your communications with consumers in the jurisdictions where you operate.
+    </p>
+
+    <h2><span class="num">06</span>Intellectual property</h2>
+
+    <h3>Ours</h3>
+    <p>
+      Northmark retains all right, title, and interest in and to the Service, including the underlying automation workflows, AI prompts, integrations, dashboards, and supporting code. Nothing in these Terms transfers ownership of our intellectual property to you.
+    </p>
+
+    <h3>Yours</h3>
+    <p>
+      You retain all right, title, and interest in your business content, including your lead lists, your contact database, your brand assets, and your communications with consumers. You grant Northmark a limited, non-exclusive, revocable license to use this content solely for the purpose of providing the Service to you.
+    </p>
+
+    <h3>Consumer messages</h3>
+    <p>
+      Messages sent on your behalf using the Service are sent in your name, from your dedicated phone number, and constitute your communications with the consumer. You are the responsible party for those communications under TCPA and equivalent law.
+    </p>
+
+    <h2><span class="num">07</span>Performance and guarantees</h2>
+    <p>
+      We guarantee the following deliverables:
+    </p>
+    <ul>
+      <li><strong>Response time</strong> — automated SMS replies dispatched within 60 seconds of receiving a lead, except during documented system outages or third-party provider failures</li>
+      <li><strong>Uptime</strong> — Service uptime of 99% or better on a monthly basis, excluding scheduled maintenance, force majeure, and third-party-provider downtime</li>
+      <li><strong>Message delivery</strong> — successful submission of every outbound message to the SMS gateway, subject to carrier and recipient device availability</li>
+    </ul>
+    <p>
+      We do <strong>NOT</strong> guarantee:
+    </p>
+    <ul>
+      <li>Specific revenue, commission, transaction, or conversion outcomes — these depend on factors outside our control (lead quality, your own follow-up, market conditions)</li>
+      <li>That every lead will respond, accept a showing, or close a transaction</li>
+      <li>That third-party platforms (Zillow, Realtor.com, Facebook, your CRM) will remain compatible or continue to forward leads to us</li>
+    </ul>
+
+    <h2><span class="num">08</span>Data, privacy, and confidentiality</h2>
+    <p>
+      Our collection and handling of personal information is governed by our <a href="/privacy.html">Privacy Policy</a>, incorporated by reference into these Terms.
+    </p>
+    <p>
+      Each party agrees to keep confidential any non-public business information shared by the other party during the engagement (including pricing, AI prompts, business strategy, customer lists, and operational data). Confidentiality obligations survive termination.
+    </p>
+    <p>
+      Upon termination, we will return or securely delete your business data within 30 days, except where retention is required to comply with applicable law (e.g. billing records for tax purposes, opt-out records for TCPA compliance).
+    </p>
+
+    <h2><span class="num">09</span>Third-party services</h2>
+    <p>
+      The Service relies on third-party service providers including (without limitation) Anthropic (AI), Twilio (SMS), Stripe (billing), Make.com (workflow), Cloudflare (hosting), and GoHighLevel (CRM). We are not responsible for outages, errors, or changes in these providers' services that disrupt our ability to deliver the Service. We will use commercially reasonable efforts to mitigate the impact of any such issue.
+    </p>
+
+    <h2><span class="num">10</span>Disclaimers</h2>
+    <p>
+      <strong>THE SERVICE IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS.</strong> Except for the guarantees expressly stated in Section 7, Northmark makes no warranties of any kind, whether express, implied, statutory, or otherwise, including without limitation any implied warranties of merchantability, fitness for a particular purpose, or non-infringement. We do not warrant that the Service will be uninterrupted, error-free, or free from harmful components, or that the results obtained from using the Service will meet any particular requirement or expectation.
+    </p>
+
+    <h2><span class="num">11</span>Limitation of liability</h2>
+    <p>
+      <strong>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW</strong>, Northmark's total liability for any claim arising out of or related to these Terms or the Service — whether in contract, tort (including negligence), strict liability, or any other theory — is limited to the total fees paid by you to Northmark in the three (3) months immediately preceding the event giving rise to the claim.
+    </p>
+    <p>
+      In no event will Northmark be liable for any indirect, consequential, incidental, special, exemplary, or punitive damages — including lost profits, lost revenue, lost business opportunities, or business interruption — even if we have been advised of the possibility of such damages.
+    </p>
+
+    <h2><span class="num">12</span>Indemnification</h2>
+    <p>
+      You agree to indemnify, defend, and hold harmless Northmark and its officers, directors, employees, contractors, and agents from and against any claims, damages, losses, liabilities, costs, and expenses (including reasonable attorneys' fees) arising out of or related to: (a) your use of the Service in violation of these Terms or applicable law; (b) your communications with consumers, including any consumer complaints, TCPA claims, or claims of fraud or misrepresentation; (c) your business content or lead lists; or (d) any dispute between you and a consumer.
+    </p>
+
+    <h2><span class="num">13</span>Modifications to these Terms</h2>
+    <p>
+      We may update these Terms from time to time. The "Last updated" date at the top reflects the most recent revision. Material changes will be communicated to active clients by email at least 30 days before they take effect. Your continued use of the Service after the effective date of a change constitutes acceptance of the updated Terms.
+    </p>
+
+    <h2><span class="num">14</span>Governing law and dispute resolution</h2>
+    <p>
+      These Terms are governed by the laws of the State of Delaware, USA, without regard to its conflict-of-laws rules. Any dispute arising out of or related to these Terms or the Service will be resolved exclusively through binding arbitration administered by the American Arbitration Association under its Commercial Arbitration Rules, conducted in English, in the city of Wilmington, Delaware. Notwithstanding the foregoing, either party may seek injunctive or other equitable relief in any court of competent jurisdiction to prevent actual or threatened infringement of intellectual property rights or breach of confidentiality.
+    </p>
+    <p>
+      <strong>YOU AND NORTHMARK AGREE THAT EACH MAY BRING CLAIMS AGAINST THE OTHER ONLY IN AN INDIVIDUAL CAPACITY AND NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY PURPORTED CLASS OR REPRESENTATIVE PROCEEDING.</strong>
+    </p>
+
+    <h2><span class="num">15</span>Miscellaneous</h2>
+    <p>
+      <strong>Entire agreement.</strong> These Terms, together with your service agreement and our <a href="/privacy.html">Privacy Policy</a>, constitute the entire agreement between you and Northmark regarding the Service and supersede all prior agreements and understandings on this subject.
+    </p>
+    <p>
+      <strong>No waiver.</strong> Our failure to enforce any provision of these Terms is not a waiver of our right to enforce that provision later.
+    </p>
+    <p>
+      <strong>Severability.</strong> If any provision of these Terms is held unenforceable, the remaining provisions remain in full force and effect, and the unenforceable provision will be modified to the minimum extent necessary to make it enforceable.
+    </p>
+    <p>
+      <strong>Assignment.</strong> You may not assign these Terms without our prior written consent. We may assign these Terms in connection with a merger, acquisition, or sale of assets, provided that any successor agrees to honour these Terms.
+    </p>
+    <p>
+      <strong>Notices.</strong> All notices to Northmark should be sent to <a href="mailto:hello@northmarkagency.com">hello@northmarkagency.com</a>. We will send notices to you at the email address you provided during onboarding.
+    </p>
+
+    <h2><span class="num">16</span>Contact us</h2>
+    <p>For any questions about these Terms, contact us at:</p>
+    <div class="callout">
+      <p><strong>Northmark Agency</strong></p>
+      <p>Email: <a href="mailto:hello@northmarkagency.com">hello@northmarkagency.com</a></p>
+      <p>Privacy inquiries: <a href="mailto:privacy@northmarkagency.com">privacy@northmarkagency.com</a></p>
+      <p>Web: <a href="https://northmarkagency.com">northmarkagency.com</a></p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a href="/" class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">Northmark</span>
+    </a>
+    <div class="foot-meta">© 2026 Northmark Agency · AI automation for real estate</div>
+    <div class="foot-links">
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html" class="active">Terms</a>
+      <a href="mailto:hello@northmarkagency.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
